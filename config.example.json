@@ -1,0 +1,10 @@
+{
+  "interval": "1h",
+  "listen": ":8080",
+  "api_key": "${DREAMHOST_API_KEY}",
+  "records": [
+    { "domain": "example.com", "host": "@" },
+    { "domain": "example.com", "host": "home" },
+    { "domain": "example.org", "host": "vpn", "api_key": "a-different-key-for-this-one" }
+  ]
+}

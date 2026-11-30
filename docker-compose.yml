@@ -1,0 +1,17 @@
+services:
+  dreamdns-updater:
+    build: .
+    image: dreamdns-updater
+    container_name: dreamdns-updater
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Optional: referenced as ${DREAMHOST_API_KEY} in config.json
+      DREAMHOST_API_KEY: ${DREAMHOST_API_KEY:-}
+    volumes:
+      - ./config.json:/config/config.json:ro
+      - dreamdns-data:/data
+
+volumes:
+  dreamdns-data:
