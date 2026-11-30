@@ -1,8 +1,12 @@
-FROM golang:1.24-alpine AS build
+# Build on the host's native platform and cross-compile, so multi-arch
+# builds don't need QEMU emulation.
+FROM --platform=$BUILDPLATFORM golang:1.24-alpine AS build
+ARG TARGETOS TARGETARCH TARGETVARIANT
 WORKDIR /src
 COPY go.mod ./
 COPY *.go ./
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/dreamdns-updater . \
+RUN GOARM="${TARGETVARIANT#v}" CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags="-s -w" -o /out/dreamdns-updater . \
  && mkdir -p /out/data /out/config
 
 FROM scratch

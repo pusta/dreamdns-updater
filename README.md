@@ -47,21 +47,26 @@ the key can stay out of the file.
 
 ## 3. Run it
 
+Images are published to `ghcr.io/pusta/dreamdns-updater` for
+`linux/amd64`, `linux/arm64` and `linux/arm/v7`. Tags: `latest` (main),
+`sha-<commit>`, and `X.Y.Z` / `X.Y` for `vX.Y.Z` git tags.
+
 ```bash
 cp config.example.json config.json   # then edit it
-docker compose up -d --build
+docker compose up -d
 ```
 
 Or without compose:
 
 ```bash
-docker build -t dreamdns-updater .
 docker run -d --name dreamdns-updater --restart unless-stopped \
   -p 8080:8080 \
   -v "$PWD/config.json:/config/config.json:ro" \
   -v dreamdns-data:/data \
-  dreamdns-updater
+  ghcr.io/pusta/dreamdns-updater:latest
 ```
+
+To build it yourself instead: `docker build -t dreamdns-updater .`
 
 Open http://localhost:8080 to see the status page. Endpoints:
 
